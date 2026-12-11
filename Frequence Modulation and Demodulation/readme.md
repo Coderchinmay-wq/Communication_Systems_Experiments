@@ -92,13 +92,9 @@ original message signal.
 
 ## Circuit Diagram
 
-### FM Modulator
+### FM Modulator & Demodulator
 
-![FM Modulator Circuit](Circuit/FM_Modulator.png)
-
-### FM Demodulator
-
-![FM Demodulator Circuit](Circuit/FM_Demodulator.png)
+<img width="1242" height="801" alt="frequency modulation and demodulation" src="https://github.com/user-attachments/assets/5a7b38d6-1703-4aa0-94a2-3b387d6ef33b" />
 
 ---
 
