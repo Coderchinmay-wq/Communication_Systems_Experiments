@@ -36,10 +36,10 @@ Communication Systems Laboratory throughout the semester.
 | 02 | Amplitude Modulation and Demodulation | ✅ |
 | 03 | Frequency Modulation and Demodulation | ✅ |
 | 04 | Flat-Top Sampling | ✅ |
-| 05 | Time Division Multiplexing and Demultiplexing | ⬜ |
-| 06 | Amplitude Shift Keying (ASK) | ⬜ |
-| 07 | Frequency Shift Keying (FSK) | ⬜ |
-| 08 | Phase Shift Keying (PSK) | ⬜ |
+| 05 | Time Division Multiplexing and Demultiplexing | ✅ |
+| 06 | Amplitude Shift Keying (ASK) | ✅ |
+| 07 | Frequency Shift Keying (FSK) | ✅ |
+| 08 | Phase Shift Keying (PSK) | ✅ |
 | 09 | Transmit and Receive Burst Tones with PlutoSDR | ⬜ |
 | 10 | Pulse Width Modulation | ⬜ |
 | 11 | Open-Ended Experiment | ⬜ |
