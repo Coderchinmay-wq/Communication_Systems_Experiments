@@ -21,25 +21,21 @@ Other ASK implementations may use two different non-zero amplitudes.
 ## 3. Mathematical Representation
 
 Let:
-- \(A_c\) = carrier amplitude
-- \(f_c\) = carrier frequency
-- \(m(t)\) = binary message signal, taking values 0 or 1
+- $A_c$ = carrier amplitude
+- $f_c$ = carrier frequency
+- $m(t)$ = binary message signal, taking values $0$ or $1$
 
 For ideal OOK:
 
-\[
-s(t)=A_c m(t)\cos(2\pi f_c t)
-\]
+```math
+s(t) = A_c m(t)\cos(2\pi f_c t)
+```
 
 Therefore:
 
-\[
-s(t)=
-\begin{cases}
-A_c\cos(2\pi f_c t), & \text{bit 1}\\
-0, & \text{bit 0}
-\end{cases}
-\]
+```math
+s(t) = \begin{cases} A_c\cos(2\pi f_c t), & \text{bit 1} \\ 0, & \text{bit 0} \end{cases}
+```
 
 The carrier frequency remains constant; the transmitted amplitude changes with the data.
 
