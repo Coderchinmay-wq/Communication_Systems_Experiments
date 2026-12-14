@@ -90,16 +90,12 @@ A simple envelope detector is commonly used for OOK/ASK, while coherent detectio
 
 Enter the measured values from the actual simulation or laboratory setup.
 
-| Parameter | Observation |
-|---|---|
-| Binary input pattern | [Record pattern] |
-| Message bit rate | [Record value] |
-| Carrier frequency | [Record value] |
-| Carrier amplitude | [Record value] |
-| ASK output for bit 1 | [Record amplitude / waveform] |
-| ASK output for bit 0 | [Record amplitude / waveform] |
-| Demodulated output | [Record waveform] |
-| Difference from input | [Record observation] |
+| Signals & parameters | Amplitude | Time period | Frequency |
+|---|---|---|---|
+| Message Signal | [Record value] | Carrier amplitude | [Record value] |
+| Carrier Signal  | [Record value] |  amplitude | [Record value] |
+| ASK Modulated Signal | [Record amplitude / waveform] | Carrier amplitude | [Record value] |
+| Demodulated signal | [Record waveform] | Carrier amplitude | [Record value] |
 
 ## 8. Expected Result
 
@@ -132,8 +128,3 @@ Amplitude Shift Keying was studied by generating a carrier whose amplitude is co
 
 - \`README.md\` — theory, equations, procedure and experiment documentation.
 - \`images/\` — ASK modulator/demodulator circuits and simulation waveforms.
-
----
-**Course:** Communication Systems Laboratory (25EECP304)  
-**Department:** Electronics and Communication Engineering  
-**Academic Year:** 2026–27
