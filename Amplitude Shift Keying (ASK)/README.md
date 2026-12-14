@@ -92,10 +92,10 @@ Enter the measured values from the actual simulation or laboratory setup.
 
 | Signals & parameters | Amplitude | Time period | Frequency |
 |---|---|---|---|
-| Message Signal | [Record value] | Carrier amplitude | [Record value] |
-| Carrier Signal  | [Record value] |  amplitude | [Record value] |
-| ASK Modulated Signal | [Record amplitude / waveform] | Carrier amplitude | [Record value] |
-| Demodulated signal | [Record waveform] | Carrier amplitude | [Record value] |
+| Message Signal | 10V | 0.002s | 500Hz |
+| Carrier Signal  | 1.7V |  50ms | 2KHz |
+| ASK Modulated Signal | 1.98V | 0.9302s | 1.075KHz |
+| Demodulated signal | 9V |  | [Record value] |
 
 ## 8. Expected Result
 
