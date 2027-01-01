@@ -1,7 +1,6 @@
 # Communication Systems Laboratory
 
 ![Course](https://img.shields.io/badge/Course-Communication%20Systems-blue)
-![Course Code](https://img.shields.io/badge/Code-25EECP304-orange)
 ![Academic Year](https://img.shields.io/badge/Academic%20Year-2026--27-green)
 ![Branch](https://img.shields.io/badge/Branch-Electronics%20%26%20Communication-purple)
 
@@ -42,7 +41,7 @@ Communication Systems Laboratory throughout the semester.
 | 08 | Phase Shift Keying (PSK) | ✅ |
 | 09 | Transmit and Receive Burst Tones with PlutoSDR | ✅ |
 | 10 | Pulse Width Modulation | ✅ |
-| 11 | Open-Ended Experiment | ✅ |
+| 11 | Signal Agnostic Spectrum Monitoring System For Dynamic Frequency Environments (Open-Ended) | ✅ |
 
 ---
 
