@@ -40,9 +40,9 @@ Communication Systems Laboratory throughout the semester.
 | 06 | Amplitude Shift Keying (ASK) | ✅ |
 | 07 | Frequency Shift Keying (FSK) | ✅ |
 | 08 | Phase Shift Keying (PSK) | ✅ |
-| 09 | Transmit and Receive Burst Tones with PlutoSDR | ⬜ |
-| 10 | Pulse Width Modulation | ⬜ |
-| 11 | Open-Ended Experiment | ⬜ |
+| 09 | Transmit and Receive Burst Tones with PlutoSDR | ✅ |
+| 10 | Pulse Width Modulation | ✅ |
+| 11 | Open-Ended Experiment | ✅ |
 
 ---
 
@@ -83,8 +83,7 @@ For every experiment, the following workflow is followed:
 
 ## Course
 
-**Course:** Communication Systems Laboratory  
-**Course Code:** 25EECP304  
+**Course:** Communication Systems Laboratory   
 **Academic Year:** 2026–27  
 **Department:** Electronics and Communication Engineering
 
@@ -110,4 +109,3 @@ Each experiment has its own directory containing:
 **Chinmay Yalawatti**
 
 Electronics & Communication Engineering  
-KLE Technological University
