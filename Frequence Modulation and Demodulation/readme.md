@@ -1,273 +1,206 @@
-# Experiment 03 – Frequency Modulation and Demodulation
+# Frequency Modulation and Demodulation
 
-## Communication Systems Laboratory
+![Experiment](https://img.shields.io/badge/Experiment-03-blue)
+![Topic](https://img.shields.io/badge/Topic-Analog%20Communication-green)
+![IC](https://img.shields.io/badge/Modulator-IC%208038-orange)
 
----
+## 1. Aim
 
-## Aim
+To generate a Frequency Modulated (FM) signal, study its frequency variation with the message signal, measure frequency deviation and modulation index, and observe the demodulated output.
 
-To generate a Frequency Modulated (FM) signal using IC 8038 and
-study the modulation and demodulation process.
+## 2. Objectives
 
----
+- Understand the principle of frequency modulation.
+- Generate an FM signal using the IC 8038-based arrangement described in the laboratory notes.
+- Observe the message, carrier and FM waveforms.
+- Determine the maximum and minimum instantaneous frequencies.
+- Calculate frequency deviation, modulation index and bandwidth.
+- Study FM demodulation and compare the recovered message with the input.
 
-## Objectives
+## 3. Theory
 
-- Understand the principle of Frequency Modulation.
-- Generate an FM signal using IC 8038.
-- Observe the carrier and modulated waveforms.
-- Measure the maximum and minimum frequencies of the FM signal.
-- Calculate the frequency deviation.
-- Calculate the FM modulation index.
-- Calculate frequency sensitivity.
-- Determine the bandwidth of the FM signal.
-- Demodulate the FM signal.
-- Observe and verify the recovered signal.
+Frequency Modulation is an angle-modulation technique in which the instantaneous frequency of a carrier varies according to the instantaneous amplitude of the message signal. Ideally, the carrier amplitude remains constant.
 
----
-
-## Theory
-
-Frequency Modulation (FM) is a modulation technique in which the
-frequency of the carrier signal is varied according to the
-instantaneous amplitude of the message signal.
-
-In FM:
-
-- The amplitude of the carrier remains constant.
-- The frequency of the carrier varies according to the message
-  signal.
-- The amount of change in carrier frequency is called frequency
-  deviation.
-- Maximum frequency deviation occurs at maximum amplitude of the
-  modulating signal.
-- Minimum frequency deviation occurs at minimum amplitude of the
-  modulating signal.
-
-### Basic FM Concept
-
-For a message signal:
+For a sinusoidal message:
 
 \[
-m(t) = A_m \cos(2\pi f_m t)
+m(t)=A_m\cos(2\pi f_m t)
 \]
 
-the instantaneous frequency of the carrier varies according to
-the amplitude of the message signal.
+the FM signal can be represented as:
 
----
+\[
+s(t)=A_c\cos\left(2\pi f_c t+\beta\sin(2\pi f_m t)\right)
+\]
 
-## Components and Equipment
+where:
+- \(A_c\) is the carrier amplitude.
+- \(f_c\) is the unmodulated carrier frequency.
+- \(f_m\) is the message frequency.
+- \(\beta\) is the FM modulation index.
 
-| Sl. No. | Component / Equipment | Specification |
-|---|---|---|
-| 1 | Breadboard | 830–840 tie points |
-| 2 | DC Power Supply | ±12 V |
-| 3 | Waveform Generator | IC 8038 |
-| 4 | Resistors | 100 kΩ, 82 kΩ, 10 kΩ, 1 kΩ |
-| 5 | Capacitors | 0.1 µF, 100 pF, 1 µF |
-| 6 | Diode | OA79 |
-| 7 | CRO / DSO | 0–80 Vpp, 20 MHz |
-| 8 | Function Generator | 0–15 Vpp |
-| 9 | Centre-Tapped Transformer | 10.7 MHz |
+The instantaneous frequency changes around the carrier frequency. Larger message amplitude produces greater frequency deviation when the modulator sensitivity is fixed.
 
----
+## 4. Important FM Parameters
 
-## Circuit Design
+### 4.1 Frequency Deviation
+
+Peak frequency deviation is the maximum departure of the instantaneous frequency from the unmodulated carrier frequency:
+
+\[
+\Delta f = f_{\max}-f_c = f_c-f_{\min}
+\]
+
+For a symmetric single-tone FM signal:
+
+\[
+\Delta f=\frac{f_{\max}-f_{\min}}{2}
+\]
+
+Do not confuse the full frequency swing \(f_{\max}-f_{\min}\) with the peak deviation \(\Delta f\).
+
+### 4.2 Modulation Index
+
+\[
+\beta=\frac{\Delta f}{f_m}
+\]
+
+### 4.3 Frequency Sensitivity
+
+For a linear frequency modulator:
+
+\[
+\Delta f=K_f A_m
+\]
+
+Therefore:
+
+\[
+K_f=\frac{\Delta f}{A_m}
+\]
+
+where \(K_f\) is frequency sensitivity, usually expressed in Hz/V when \(A_m\) is in volts.
+
+### 4.4 Bandwidth – Carson's Rule
+
+For a single-tone FM signal, the approximate transmission bandwidth is:
+
+\[
+BW\approx2(\Delta f+f_m)
+\]
+
+This is Carson's rule. It is an estimate of the significant occupied bandwidth, not an exact spectral boundary.
+
+## 5. Modulation and Demodulation
 
 ### FM Modulator
 
-The FM modulator was implemented using **IC 8038**.
-
-The modulating signal is applied to the circuit and the frequency
-of the carrier is varied according to the amplitude of the
-modulating signal.
+The laboratory notes identify an IC 8038-based FM generation arrangement. The message signal controls the oscillator frequency, causing the instantaneous carrier frequency to vary while its amplitude remains approximately constant.
 
 ### FM Demodulator
 
-The FM signal is applied to the demodulator circuit to recover the
-original message signal.
+The demodulator converts frequency variations into a voltage that follows the original message. The exact detector topology and component connections should be taken from the circuit image in this repository.
 
----
+## 6. Circuit and Experimental Record
 
-## Circuit Diagram
+![FM modulator and demodulator circuit](images/frequency%20modulation%20and%20demodulation.jpg)
 
-### FM Modulator & Demodulator
+The image above is the currently available combined circuit/experiment record. Refer to it for the actual implementation. The repository's image folder currently contains this one image.
 
-<img width="1242" height="801" alt="frequency modulation and demodulation" src="https://github.com/user-attachments/assets/5a7b38d6-1703-4aa0-94a2-3b387d6ef33b" />
+## 7. Components and Equipment
 
----
+The existing experiment notes list:
 
-## Experimental Procedure
+| Component / Equipment | Recorded specification |
+|---|---|
+| Waveform generator | IC 8038 |
+| DC power supply | ±12 V |
+| Resistors | 100 kΩ, 82 kΩ, 10 kΩ, 1 kΩ |
+| Capacitors | 0.1 µF, 100 pF, 1 µF |
+| Diode | OA79 |
+| CRO / DSO | Oscilloscope |
+| Function generator | Laboratory function generator |
+| Centre-tapped transformer | 10.7 MHz (as recorded; verify suitability and actual use against the lab circuit) |
+| Breadboard | For hardware implementation |
 
-1. Rig up the circuit as shown in the circuit diagram.
-2. Switch ON the power supply.
-3. Observe the unmodulated sinusoidal carrier signal and measure
-   its amplitude and frequency.
-4. Apply the modulating signal with an amplitude of approximately
-   1 V peak and frequency of 500 Hz.
-5. Observe the frequency-modulated output.
-6. Measure the minimum and maximum frequencies of the FM signal.
-7. Calculate the frequency deviation and other FM parameters.
-8. Apply the FM signal to the demodulator circuit.
-9. Observe the demodulated output.
-10. Compare the recovered signal with the original modulating
-    signal.
+The list is transcribed from the existing notes. Verify every value and component against the circuit actually assembled before using it as a build specification.
 
----
+## 8. Experimental Procedure
 
-## Experimental Parameters
+1. Assemble the modulator according to the laboratory circuit diagram.
+2. Check the supply connections and component orientation.
+3. Apply the required message signal to the modulator.
+4. Observe the unmodulated carrier and record its frequency and amplitude.
+5. Enable the message input and observe the FM waveform.
+6. Measure the maximum and minimum instantaneous frequencies from the waveform.
+7. Determine the carrier frequency and calculate the peak frequency deviation.
+8. Calculate the FM modulation index and approximate bandwidth.
+9. Apply the FM signal to the demodulator.
+10. Observe the recovered output and compare it with the original message.
+11. Record the measured values and any visible distortion.
 
-### Modulating Signal
+## 9. Observation Tables
 
-| Parameter | Value |
+### Input Signals
+
+| Parameter | Measured value |
+|---|---|
+| Message amplitude \(A_m\) | ___ V |
+| Message frequency \(f_m\) | ___ Hz |
+| Carrier amplitude \(A_c\) | ___ V |
+| Unmodulated carrier frequency \(f_c\) | ___ Hz |
+
+### FM Measurements
+
+| Parameter | Measured / calculated value |
 |---|---:|
-| Amplitude, Am | ___ V |
-| Frequency, Fm | _514__ Hz |
+| Maximum frequency \(f_{\max}\) | ___ Hz |
+| Minimum frequency \(f_{\min}\) | ___ Hz |
+| Carrier frequency \(f_c\) | ___ Hz |
+| Peak frequency deviation \(\Delta f\) | ___ Hz |
+| Modulation index \(\beta\) | ___ |
+| Frequency sensitivity \(K_f\) | ___ Hz/V |
+| Approximate bandwidth | ___ Hz |
 
-### Carrier Signal
+Use the symmetric-deviation relationship only when the measured FM waveform supports it. The earlier numerical entries in the repository do not consistently agree with the stated equations, so they should be re-measured rather than copied as verified results.
 
-| Parameter | Value |
-|---|---:|
-| Carrier frequency, Fc | _800_ Hz |
-| Carrier amplitude, Ac | __ V |
+## 10. Expected Waveforms
+
+- **Message signal:** low-frequency information waveform.
+- **Carrier signal:** sinusoidal signal at the unmodulated carrier frequency.
+- **FM signal:** approximately constant amplitude with cycle spacing that changes according to the message.
+- **Demodulated signal:** recovered waveform that follows the original message.
+
+## 11. Applications
+
+- VHF FM radio broadcasting
+- Two-way radio communication
+- Wireless audio transmission
+- Telemetry and remote-control systems
+- Analog communication links
+
+## 12. Advantages and Limitations
+
+**Advantages**
+- Less sensitive to amplitude noise than conventional AM when suitable limiting and detection are used.
+- Constant-envelope FM can support efficient nonlinear power amplification.
+- Provides good audio quality in appropriately designed broadcast systems.
+
+**Limitations**
+- Requires more bandwidth than some amplitude-modulation schemes.
+- FM generation and detection can require more complex circuits.
+- Frequency deviation and receiver bandwidth must be selected appropriately.
+
+## 13. Conclusion
+
+Frequency modulation and demodulation were studied. The carrier frequency varies in accordance with the message amplitude while the carrier amplitude remains approximately constant. Frequency deviation and modulation index can be determined from measured waveform parameters, and the demodulator recovers the original message.
+
+## 14. Repository Contents
+
+- \`images/\` — available FM circuit/experiment image.
+- \`modulator.log\` — existing simulation log.
+- \`readme.md\` — experiment documentation.
 
 ---
-
-## FM Measurements
-
-The following quantities were measured from the experimental
-waveform:
-
-- Maximum frequency, Fmax
-- Minimum frequency, Fmin
-- Frequency deviation, ΔF
-- Modulation index, β
-- Frequency sensitivity, Kf
-- Bandwidth
-
----
-
-## Calculations
-
-### 1. Frequency Deviation
-
-According to the laboratory manual:
-
-\[
-\Delta F = F_{max} - F_{min}
-\]
-
-Therefore,
-
-Fmax = _307_ Hz
-
-Fmin = _100_ Hz
-
-ΔF = Fmax - Fmin
-
-ΔF = _207_ Hz
-
-### 2. FM Modulation Index
-
-$$ \beta = \frac{\Delta F}{F_m} $$
-
-where:
-
-- β = FM modulation index
-- ΔF = frequency deviation
-- Fm = modulating frequency​
-
-ΔF = _207_ Hz
-
-Fm = _307_ Hz
-
-β = _0.6_
-
-### 3. Frequency Sensitivity
-
-$$ K_f = \frac{\Delta F}{A_m} $$
-
-where:
-
-- Kf = frequency sensitivity
-- ΔF = frequency deviation
-- Am = amplitude of modulating signal
-
-ΔF = _207_ Hz
-
-Am = _7.4_ V
-
-Kf = _27.9_ Hz/V
-
-### 4. FM Bandwidth
-
-The bandwidth is calculated using:
-
-$$ BW = 2(\Delta F + F_m) $$
-
-ΔF = _207_ Hz
-
-Fm = _307_ Hz
-
-BW = _514_ Hz
-
-## Observation Table
-| Fmax (Hz) | Fmin (Hz) | ΔF (Hz) |  β     | Kf (Hz/V) | BW (Hz) |
-| --------: | --------: | ------: | -------| --------- | ------: |
-| _307_     | _100_     | _207_   |  _0.6_ |  _27.9_   | _514_   |
-
-## Expected Waveforms
-### Message Signal
-
-The message signal is a low-frequency sinusoidal signal.
-
-### Carrier Signal
-
-The carrier is a high-frequency sinusoidal signal with constant
-amplitude.
-
-### Frequency Modulated Signal
-
-The amplitude remains approximately constant while the spacing
-between successive cycles varies according to the message signal.
-
-## Experimental Results
-### FM Waveform
-
-### Demodulated Waveform
-
-## Practical Implementation
-
-The FM modulator and demodulator circuits were implemented on a
-breadboard and tested using laboratory equipment.
-
-Breadboard Implementation
-
-Laboratory Setup
-
-Proteus Simulation
-
-The circuit can also be simulated using Proteus.
-```
-Circuit/
-└── Proteus/
-    ├── FM_Modulator.pdsprj
-    └── FM_Demodulator.pdsprj
-```
-## Result
-
-The Frequency Modulation and Demodulation circuit was implemented
-and verified.
-
-The FM waveform was observed by varying the instantaneous
-frequency of the carrier according to the modulating signal.
-The FM signal was subsequently demodulated and the recovered
-signal was observed.
-
-## Conclusion
-
-The Frequency Modulation and Demodulation circuit was designed,
-implemented and verified. The FM waveform was observed on the
-oscilloscope, and the demodulation process was used to recover the
-modulating signal.
+**Course:** Communication Systems Laboratory  
+**Department:** Electronics and Communication Engineering
