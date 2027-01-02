@@ -1,122 +1,158 @@
-# Experiment: Flat-Top Sampling
+# Flat-Top Sampling
 
-## 📌 Overview
+![Experiment](https://img.shields.io/badge/Experiment-Sampling-blue)
+![Topic](https://img.shields.io/badge/Topic-Pulse%20Modulation-green)
+![Simulation](https://img.shields.io/badge/Simulation-Proteus-orange)
 
-This experiment demonstrates the **Flat-Top Sampling** technique used in analog communication systems. The circuit samples an analog message signal at regular intervals and holds each sampled amplitude constant for a short duration, producing a flat-topped sampled waveform.
+## 1. Aim
 
-The experiment is implemented and simulated using **Proteus Design Suite**.
+To design and simulate a flat-top sampling circuit and observe how a continuous-time message signal is sampled and held at discrete time intervals.
 
-## 🎯 Aim
+## 2. Objectives
 
-To design and simulate a flat-top sampling circuit and observe the sampled output waveform for an analog message signal.
+- Understand the sampling process in analog communication.
+- Study the operation of a sample-and-hold circuit.
+- Observe the message signal, sampling pulses and flat-top sampled output.
+- Examine the relationship between message frequency and sampling frequency.
+- Understand the effect of sampling and hold duration on the sampled waveform.
 
-## 🎯 Objectives
+## 3. Theory
 
-- Understand the principle of flat-top sampling.
-- Study the relationship between the message signal and sampling signal.
-- Observe the effect of sampling frequency on the output waveform.
-- Understand the sample-and-hold operation.
-- Verify the circuit operation through Proteus simulation.
+Sampling converts a continuous-time signal into a sequence of values measured at discrete instants. In flat-top sampling, each sampled value is held constant for a finite duration, producing pulses with flat tops.
 
-## 📚 Theory
+If the message signal is \(m(t)\), the ideal sampled values are:
 
-Sampling is the process of converting a continuous-time signal into a sequence of samples taken at discrete time intervals.
+\[
+m(nT_s)
+\]
 
-In flat-top sampling, the amplitude of each sample is held constant for a specified duration. The output therefore consists of flat-topped pulses whose amplitudes correspond to the message signal at the sampling instants.
+where \(T_s\) is the sampling period and \(n\) is an integer.
 
-### Working Principle
+The sampling frequency is:
+
+\[
+f_s=\frac{1}{T_s}
+\]
+
+In flat-top sampling, the sample-and-hold circuit captures the message amplitude at each sampling instant and maintains that value during the hold interval.
+
+### Nyquist Sampling Criterion
+
+For a band-limited message with maximum frequency component \(f_m\), the theoretical minimum sampling frequency for perfect reconstruction is:
+
+\[
+f_s\geq2f_m
+\]
+
+In practical systems, a sampling frequency greater than the Nyquist minimum is often selected to provide a reconstruction and filter-design margin.
+
+## 4. Working Principle
 
 1. A continuous-time message signal is applied to the sampling circuit.
-2. A periodic sampling signal controls the sampling operation.
-3. The circuit captures the instantaneous message amplitude during each sampling interval.
-4. The sampled amplitude is held constant for a short duration.
-5. The output waveform consists of flat-topped pulses representing the original message signal.
+2. A periodic sampling/control signal determines when samples are taken.
+3. During the sampling interval, the circuit captures the instantaneous message amplitude.
+4. The sample-and-hold stage maintains the captured value for the hold duration.
+5. The output consists of flat-topped pulses whose heights follow the message signal at the sampling instants.
 
 ### Important Parameters
 
-- **Message Signal:** The analog signal to be sampled.
-- **Sampling Signal:** The periodic signal controlling the sampling instants.
-- **Sampling Frequency (\(f_s\)):** The number of samples taken per second.
-- **Sampling Period (\(T_s\)):** The time interval between successive samples, where \(T_s = 1/f_s\).
-- **Hold Duration:** The interval for which each sampled amplitude remains constant.
-
-According to the Nyquist sampling criterion, the sampling frequency should be at least twice the highest frequency component of the message signal:
-
-\[
-f_s \geq 2f_m
-\]
-
-where \(f_m\) is the maximum frequency component of the message signal.
-
-## 🛠️ Software Requirements
-
-- Proteus Design Suite 8 Professional
-- Virtual oscilloscope or graph-based waveform analysis
-
-## 🔌 Circuit Implementation
-
-The flat-top sampling circuit is designed and simulated in Proteus.
-
-The circuit uses a message signal and a periodic sampling signal to generate the flat-top sampled output.
-
-### Circuit Diagram
-
-Add your Proteus circuit screenshot here.
-
-<img width="1041" height="697" alt="Proteus circuit" src="https://github.com/user-attachments/assets/c41269c1-33cd-4b78-b173-a9bdefffa3d6" />
-
-### Input and Output Waveforms
-
-Add screenshots showing the message signal, sampling signal, and flat-top sampled output.
-
-<img width="1373" height="872" alt="oscillosocpe output" src="https://github.com/user-attachments/assets/3989b048-9ad0-4f4d-8742-515c039b70cc" />
-
-## ⚙️ Procedure
-
-1. Open Proteus Design Suite.
-2. Create a new schematic for the flat-top sampling experiment.
-3. Place the required circuit components and connect the sampling circuit.
-4. Configure the message signal source with the required waveform, amplitude, and frequency.
-5. Configure the sampling signal source with the required frequency, amplitude, and pulse settings.
-6. Connect the oscilloscope or waveform graph to observe the relevant signals.
-7. Run the simulation and check the input and output waveforms.
-8. Observe whether the output samples maintain a constant amplitude during the hold interval.
-9. Record the observations and save the Proteus project.
-
-## 📊 Observations
-
-| Signal | Observation |
+| Parameter | Meaning |
 |---|---|
-| Message signal | Continuous analog waveform |
-| Sampling signal | Periodic signal controlling sampling |
-| Sampled output | Flat-topped pulses following the message amplitude at sampling instants |
+| Message signal | Analog signal being sampled |
+| Sampling signal | Periodic control signal |
+| Sampling frequency \(f_s\) | Number of samples taken per second |
+| Sampling period \(T_s\) | Time between successive samples |
+| Hold duration | Time for which a sample is held constant |
+| Aperture time | Effective time taken to acquire a sample |
 
-Record the actual signal frequencies, amplitudes, pulse settings, and observed waveforms from your simulation.
+## 5. Circuit and Simulation
 
-## ✅ Result
+The experiment folder contains a Proteus project and two recorded images.
 
-The flat-top sampling circuit was designed and simulated in Proteus. The output waveform was examined to understand how the message signal is sampled and how each sample amplitude is held constant for a specified duration.
+### Proteus Circuit
 
-## 🧠 Key Learnings
+![Flat-top sampling circuit](images/Proteus%20circuit.png)
 
-- Principle of flat-top sampling.
-- Role of the sampling signal in analog communication.
-- Relationship between sampling frequency and message frequency.
-- Sample-and-hold operation.
-- Waveform observation and circuit debugging in Proteus.
+### Oscilloscope Output
 
-## 📂 Repository Contents
+![Flat-top sampling oscilloscope output](images/oscillosocpe%20output.png)
 
-- `Proteus/` — Proteus schematic and simulation project files.
-- `Images/` — Circuit diagram and simulation waveform screenshots.
-- `Report/` — Experiment report in PDF format.
+The oscilloscope record should be used to identify the message, sampling/control and sampled output traces. Confirm the trace labels and instrument scales directly in the image and Proteus project.
 
-## 👨‍💻 Author
+## 6. Software and Project Files
 
-**Chinmay N. Yalawatti**  
-Electronics and Communication Engineering  
-KLE Technological University, BVB Campus
+- Proteus Design Suite — circuit design and simulation.
+- Virtual oscilloscope / graph instruments — waveform observation.
+- \`Top Flat Sampling.pdsprj\` — Proteus project.
+- \`images/\` — circuit and oscilloscope screenshots.
+
+The project backup and workspace files are also present in the folder. The main project file is the starting point for opening the experiment.
+
+## 7. Experimental Procedure
+
+1. Open the Proteus project \`Top Flat Sampling.pdsprj\`.
+2. Inspect the circuit and identify the message source, sampling/control source and sample-and-hold section.
+3. Check the source amplitudes, frequencies and pulse settings in the project.
+4. Connect or inspect the oscilloscope channels used to monitor the input and output signals.
+5. Run the simulation.
+6. Observe the message signal and periodic sampling signal.
+7. Observe the sampled output and verify that each sample is held approximately constant during its hold interval.
+8. Change a sampling parameter only if required by the experiment instructions, then compare the resulting waveform.
+9. Record the actual frequencies, amplitudes and observed behaviour.
+
+## 8. Observation Table
+
+Record values from the Proteus project or the laboratory setup.
+
+| Parameter | Observation |
+|---|---|
+| Message waveform | ___ |
+| Message frequency \(f_m\) | ___ Hz |
+| Message amplitude | ___ V |
+| Sampling waveform | ___ |
+| Sampling frequency \(f_s\) | ___ Hz |
+| Sampling period \(T_s\) | ___ s |
+| Hold duration | ___ s |
+| Sampled output | ___ |
+| Flat-top behaviour observed | Yes / No |
+
+## 9. Expected Result
+
+The circuit produces a flat-top sampled waveform. Each output pulse represents the message amplitude captured at a sampling instant and holds that amplitude for a finite duration.
+
+## 10. Applications
+
+- Analog-to-digital conversion front ends
+- Data acquisition systems
+- Digital communication systems
+- Measurement and instrumentation
+- Sample-and-hold circuits in mixed-signal systems
+
+## 11. Advantages and Limitations
+
+**Advantages**
+- Holds each sampled amplitude for downstream processing.
+- Provides a stable input during part of the conversion interval in suitable ADC systems.
+- Demonstrates the practical sample-and-hold principle.
+
+**Limitations**
+- Finite aperture and hold times introduce sampling errors.
+- Hold circuits can exhibit droop and switching transients.
+- Sampling below the Nyquist rate can cause aliasing.
+- Practical circuits may introduce acquisition and settling errors.
+
+## 12. Conclusion
+
+The flat-top sampling process was studied using a Proteus simulation. The message signal is sampled at periodic intervals, and each captured amplitude is held constant for a finite duration, producing the flat-top sampled waveform.
+
+## 13. Repository Contents
+
+- \`Top Flat Sampling.pdsprj\` — Proteus simulation project.
+- \`images/Proteus circuit.png\` — circuit screenshot.
+- \`images/oscillosocpe output.png\` — oscilloscope output screenshot.
+- \`Last Loaded Top Flat Sampling.pdsbak\` — project backup.
+- \`README.md\` — experiment documentation.
 
 ---
-
-*This experiment is part of the Communication Systems Laboratory documentation series.*
+**Course:** Communication Systems Laboratory  
+**Department:** Electronics and Communication Engineering
