@@ -1,141 +1,212 @@
-# Experiment 02 – Amplitude Modulation and Demodulation
+# Amplitude Modulation and Demodulation
 
-## Aim
+![Experiment](https://img.shields.io/badge/Experiment-02-blue)
+![Topic](https://img.shields.io/badge/Topic-Analog%20Communication-green)
+![Simulation](https://img.shields.io/badge/Simulation-LTspice%20%2F%20Lab-orange)
 
-To study the function of Amplitude Modulation and Demodulation
-and to calculate the modulation index.
+## 1. Aim
 
----
+To study amplitude modulation and demodulation, observe the modulated and recovered waveforms, and determine the modulation index from the AM envelope.
 
-## Objectives
+## 2. Objectives
 
-- Generate an Amplitude Modulated (AM) signal.
-- Observe the AM waveform using an oscilloscope.
-- Measure maximum and minimum envelope amplitudes.
-- Calculate the modulation index.
-- Demodulate the AM signal.
-- Compare the recovered signal with the original message signal.
+- Understand the principle of conventional amplitude modulation.
+- Generate an amplitude-modulated carrier using a transistor-based circuit.
+- Observe the message, carrier and AM waveforms.
+- Determine the modulation index using the envelope amplitudes.
+- Study envelope detection using a diode and RC network.
+- Compare the recovered message with the original modulating signal.
 
----
+## 3. Theory
 
-## Theory
+Amplitude Modulation (AM) is an analog modulation technique in which the instantaneous amplitude of a high-frequency carrier is varied in proportion to the instantaneous value of the message signal. Ideally, the carrier frequency and phase remain constant.
 
-Amplitude Modulation (AM) is a modulation technique in which the
-amplitude of the carrier signal is varied according to the amplitude
-of the message signal.
+For a sinusoidal message and carrier:
 
-For proper envelope detection:
+\[
+m(t)=A_m\cos(2\pi f_m t)
+\]
 
-- Carrier frequency must be much greater than message frequency.
-- The modulation index should not exceed unity for conventional
-  AM without over-modulation.
+\[
+c(t)=A_c\cos(2\pi f_c t)
+\]
 
-### Types of Modulation
+The conventional AM signal is:
 
-| Modulation Index | Type |
-|---|---|
-| M < 1 | Under modulation |
-| M = 1 | Perfect modulation |
-| M > 1 | Over modulation |
+\[
+s(t)=A_c[1+\mu\cos(2\pi f_m t)]\cos(2\pi f_c t)
+\]
 
----
+where \(A_m\) and \(A_c\) are the message and carrier amplitudes, \(f_m\) and \(f_c\) are their frequencies, and \(\mu\) is the modulation index.
 
-## Components
+The carrier frequency is normally much greater than the message frequency so that the envelope follows the message waveform.
 
-| Component | Specification |
-|---|---|
-| Breadboard | 830–840 tie points |
-| DC Power Supply | ±12 V |
-| Transistor | BC107 |
-| Resistors | 470 kΩ, 22 kΩ, 10 kΩ, 1.2 kΩ, 1 kΩ |
-| Capacitors | 0.1 µF, 0.01 µF |
-| Diode | OA79 |
-| CRO / DSO | 0–80 Vpp, 0–20 MHz |
-| Function Generator | 0–15 Vpp |
-| Potentiometer | 1 kΩ |
+## 4. Modulation Index
 
----
+The modulation index indicates the extent to which the carrier amplitude is varied by the message signal.
 
-## Circuit
+Using the measured envelope:
+
+\[
+\mu=\frac{V_{\max}-V_{\min}}{V_{\max}+V_{\min}}
+\]
+
+Alternatively, for a single-tone message in the ideal AM model:
+
+\[
+\mu=\frac{A_m}{A_c}
+\]
+
+The modulation percentage is:
+
+\[
+\text{Modulation percentage}=\mu\times100\%
+\]
+
+| Condition | Modulation index | Description |
+|---|---:|---|
+| Under-modulation | \(0\leq\mu<1\) | Envelope does not cross zero |
+| 100% modulation | \(\mu=1\) | Maximum undistorted envelope modulation |
+| Over-modulation | \(\mu>1\) | Envelope distortion; ordinary envelope detection becomes unreliable |
+
+**Important measurement note:** Use amplitudes measured from the same envelope reference and in consistent units. The older observation entries in this repository contain inconsistent units and do not agree between the two modulation-index methods. Re-measure and verify them before treating them as final laboratory results.
+
+## 5. Circuit Implementation
+
+The repository contains LTspice schematic files for the transistor-based modulator and diode-envelope demodulator.
 
 ### AM Modulator
 
-The AM modulator is implemented using the BC107 transistor
-configuration specified in the laboratory manual.
+The modulator schematic uses a BC107 NPN transistor and associated biasing, coupling and load components. The source definitions and component values are available in the schematic file.
+
+![AM modulation simulation](Images/modulation%20simulation.png)
 
 ### AM Demodulator
 
-The demodulator uses a diode detector followed by an RC
-low-pass filter for recovering the message signal.
+The demodulator schematic includes an OA79 diode detector and an RC network. The diode rectifies the AM waveform, while the RC network filters the carrier-frequency components to recover the message envelope.
+
+![AM demodulator circuit](Images/demodulation%20ckt.png)
+
+### Demodulation Simulation
+
+![AM demodulation simulation](Images/demodulation%20simulation.png)
+
+### Additional Simulation and Implementation Records
+
+![AM in Proteus](Images/AM%20in%20proteus.png)
+
+The folder also contains hardware implementation photographs. These records should be used to document the actual laboratory setup; component connections should be verified against the circuit before reproducing it.
+
+## 6. Components and Equipment
+
+The existing experiment notes list the following equipment and components:
+
+| Component / Equipment | Recorded specification |
+|---|---|
+| Transistor | BC107 |
+| Diode | OA79 |
+| Resistors | 470 kΩ, 22 kΩ, 10 kΩ, 1.2 kΩ, 1 kΩ (listed in notes; verify against the relevant circuit) |
+| Capacitors | 0.1 µF, 0.01 µF (listed in notes; verify against the relevant circuit) |
+| Potentiometer | 1 kΩ |
+| DC supply | ±12 V (as recorded in the notes) |
+| Function generator | Laboratory function generator |
+| CRO / DSO | Oscilloscope for waveform observation |
+| Breadboard | For hardware implementation |
+
+The LTspice schematic files are the authoritative reference for the component values used in those simulation circuits.
+
+## 7. Working Principle
+
+### 7.1 Modulation
+
+1. Generate the message and carrier signals.
+2. Apply the signals to the modulator circuit.
+3. The transistor circuit varies the carrier amplitude according to the message signal.
+4. Observe the AM waveform and identify its upper and lower envelopes.
+5. Measure the maximum and minimum envelope amplitudes.
+
+### 7.2 Demodulation
+
+1. Apply the AM waveform to the diode detector.
+2. The diode rectifies the incoming AM signal.
+3. The RC network filters the high-frequency carrier component.
+4. The remaining envelope follows the original message signal.
+5. Compare the recovered waveform with the original message.
+
+The RC time constant must be selected to reduce carrier ripple without excessively distorting the message envelope.
+
+## 8. Experimental Procedure
+
+1. Inspect the modulator schematic and identify the transistor, bias network, input sources and output node.
+2. Open the schematic in LTspice and check the source definitions and transient-analysis command.
+3. Run the transient simulation.
+4. Observe the message, carrier and AM output waveforms.
+5. Measure \(V_{\max}\) and \(V_{\min}\) from the AM envelope.
+6. Calculate the modulation index using the envelope formula.
+7. Open and simulate the demodulator schematic.
+8. Observe the detector output after the diode and RC network.
+9. Compare the recovered signal with the original message.
+10. Record actual readings and note any distortion or ripple.
+
+For hardware implementation, use the laboratory circuit diagram and approved supply settings. Do not assume that simulation source values are interchangeable with hardware generator settings.
+
+## 9. Observation Table
+
+Fill this table using verified measurements from the current simulation or laboratory setup.
+
+| No. | \(V_{\max}\) | \(V_{\min}\) | Modulation index \(\mu\) | Modulation percentage |
+|---:|---:|---:|---:|---:|
+| 1 | ___ | ___ | ___ | ___ |
+| 2 | ___ | ___ | ___ | ___ |
+| 3 | ___ | ___ | ___ | ___ |
+
+Additional observations:
+
+| Parameter | Measured value |
+|---|---|
+| Message frequency \(f_m\) | ___ |
+| Carrier frequency \(f_c\) | ___ |
+| Carrier amplitude \(A_c\) | ___ |
+| Message amplitude \(A_m\) | ___ |
+| Recovered message waveform | ___ |
+| Envelope distortion / ripple | ___ |
+
+## 10. Expected Result
+
+An AM waveform is generated in which the carrier amplitude follows the message signal. The diode-envelope detector recovers a waveform corresponding to the original message, subject to detector ripple and distortion.
+
+## 11. Applications
+
+- Medium-wave and short-wave radio broadcasting
+- Analog radio communication
+- Aviation communication
+- Telemetry and instrumentation
+- Carrier-based analog communication links
+
+## 12. Advantages and Limitations
+
+**Advantages**
+- Simple modulation concept and implementation.
+- Relatively simple envelope-detection receiver.
+- AM signals are easy to observe and analyse in the time domain.
+
+**Limitations**
+- Conventional AM uses transmitted power in the carrier and sidebands.
+- Amplitude noise and fading directly affect the received envelope.
+- Over-modulation causes envelope distortion.
+- The envelope detector requires an appropriate RC time constant.
+
+## 13. Conclusion
+
+Amplitude modulation and demodulation were studied using transistor-based modulation and diode-envelope detection. The AM envelope was used to determine the modulation index, and the demodulated output was compared with the original message signal.
+
+## 14. Repository Contents
+
+- \`modulator.asc\` — LTspice AM modulator schematic.
+- \`Demodulator.asc\` — LTspice AM demodulator schematic.
+- \`Images/\` — circuit, simulation and hardware implementation records.
+- \`readme.md\` — experiment theory, procedure and documentation.
 
 ---
-
-## Proteus Simulation
-
-Proteus files:
-
-```text
-Circuit/
-├── AM_Modulator_Proteus.pdsprj
-├── AM_Demodulator_Proteus.pdsprj
-├── AM_Modulator.png
-└── AM_Demodulator.png
-```
-
-## Experimental Setup
-
-The circuit was implemented on a breadboard and tested using:
-
-- Function generator
-- DC power supply
-- Oscilloscope
-
-The AM waveform was observed on the oscilloscope.
-
-## Modulation Index
-
-The modulation index is calculated using:
-
-M = (Vmax - Vmin) / (Vmax + Vmin)
-
-It can also be calculated using:
-
-M = Vm / Vc
-
-where:
-
-- Vmax = maximum envelope amplitude
-- Vmin = minimum envelope amplitude
-- Vm = amplitude of message signal
-- Vc = amplitude of carrier signal
-
-## Observation Table
-| No. | Vmax (V) | Vmin (V) | M = (Vmax-Vmin)/(Vmax+Vmin) | Vm (V) | Vc (V) | M = Vm/Vc |
-| --- | -------: | -------: | --------------------------: | -----: | -----: | --------: |
-| 1   |  450mv   | 270mv    |      0.3mv                  | 9.45   | 6.25   | 1.512     |
-| 2   |  500mv   | 300mv    |      0.4mv                  | 11.40  | 7.70   | 1.48      |
-| 3   |  550mv   | 360mv    |      0.45mv                 | 12.25  | 8.95   | 1.40      |
-
-## Demodulation
-
-The AM signal is applied to the diode detector and RC low-pass filter.
-
-The recovered output is compared with the original message signal. 
-
-## Results
-
-### AM Waveform
-<img width="1917" height="1012" alt="image" src="https://github.com/user-attachments/assets/eee304cf-2272-4d01-9074-b865107849a9" />
-
-Proteus Output
-<img width="1375" height="872" alt="Screenshot 2026-10-10 225105" src="https://github.com/user-attachments/assets/540e180c-db19-44e2-b335-9998a8191664" />
-
-
-### Demodulated Waveform
-<img width="1917" height="1020" alt="image" src="https://github.com/user-attachments/assets/80b93fd7-6869-4d7f-aab9-366d9e34f013" />
-
-## Conclusion
-
-The AM modulator and demodulator circuits were implemented and
-tested. The AM waveform was observed on the oscilloscope and the
-demodulated signal was compared with the original message signal.
+**Course:** Communication Systems Laboratory  
+**Department:** Electronics and Communication Engineering
